@@ -1,0 +1,9 @@
+{
+  "permission": "allow",
+  "mcp": {
+    "browser": {
+      "type": "local",
+      "command": ["npx", "@playwright/mcp@latest", "--headless", "--isolated", "--storage-state=state.json"]
+    }
+  }
+}

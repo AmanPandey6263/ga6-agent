@@ -1,0 +1,21 @@
+name: watch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+concurrency: watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_KEY }}
+      GH_TOKEN: ${{ secrets.PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ secrets.STATE }}" | base64 -d | gunzip > state.json
+      - run: pip install playwright && playwright install --with-deps chromium chrome
+      - run: npm i -g opencode-ai
+      - run: opencode run -m google/gemini-3.8-flash "say ok"
+      - run: gh auth setup-git && git config --global user.name agent && git config --global user.email agent@users.noreply.github.com
+      - run: python watch.py
