@@ -19,3 +19,5 @@ jobs:
       - run: opencode run -m google/gemini-3.8-flash "say ok"
       - run: gh auth setup-git && git config --global user.name agent && git config --global user.email agent@users.noreply.github.com
       - run: python watch.py
+      - run: gh workflow run watch.yml
+        if: success()
