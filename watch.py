@@ -16,6 +16,7 @@ with sync_playwright() as p:
             raise SystemExit("page not loaded or not logged in")
         if "No chart currently available" not in text:
             b.close()
-            task = f"Open {URL}. You are already logged in. Go to question 2, 'The chart without a CSV'. Do what it asks, publish the files to a new public GitHub repo with gh, submit the link, click Check, then click Save. Be fast. If you see a sign in button, stop."
-            subprocess.run(["opencode", "run", "-m", "google/gemini-3.8-flash", task], check=True)
+            task = open("TASK.md").read()
+            subprocess.run(["opencode", "run", "-m", "google/gemini-3.8-flash", task], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             break
